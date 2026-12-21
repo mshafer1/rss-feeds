@@ -81,7 +81,7 @@ def fetch_feed(
     max_size: int = -1,
     item_id_key: typing.Optional[str] = None,
 ):
-    r = requests.get(uri, timeout=10)
+    r = requests.get(uri, timeout=10, headers={"User-Agent": "rss-retriever/1.0"})
     r.raise_for_status()
     data = r.text
 
