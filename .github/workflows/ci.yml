@@ -1,8 +1,8 @@
 name: Pull feeds and publish
 
 on:
-  schedule:
-    - cron: '0 0 * * 1' # weekly at 00:00 on Monday UTC -> https://crontab.guru/#0_0_*_*_1
+  # schedule:
+  #   - cron: '0 0 * * 1' # weekly at 00:00 on Monday UTC -> https://crontab.guru/#0_0_*_*_1
   push:
     branches:
       - 'main'
