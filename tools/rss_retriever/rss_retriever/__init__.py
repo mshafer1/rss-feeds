@@ -10,6 +10,10 @@ import xmltodict
 from rss_retriever import _datastore
 
 
+def _cache_name(uri: str) -> str:
+    return str(markupsafe.escape(re.sub(r"[^a-zA-Z0-9\.]", "_", uri)))
+
+
 def _merge_data_with_stored(
     data: dict,
     uri: str,
@@ -23,7 +27,7 @@ def _merge_data_with_stored(
     # - old data is sorted newest to oldest
     # - old data may have items in new data
     # - since both are sorted newest to oldest, we can just prepend new items until we hit an old one
-    name = markupsafe.escape(re.sub(r"[^a-zA-Z0-9\.]", "_", uri))
+    name = _cache_name(uri)
 
     list_path = items_path.split("/")
 
@@ -80,7 +84,16 @@ def fetch_feed(
     cache_dir: typing.Optional[pathlib.Path] = None,
     max_size: int = -1,
     item_id_key: typing.Optional[str] = None,
+    cache_only: bool = False,
 ):
+    if cache_only:
+        cache_dir = cache_dir or pathlib.Path.cwd()
+        name = _cache_name(uri)
+        if not (cache_dir / f"{name}.dat").exists():
+            raise RuntimeError("Cache not found and cache-only mode is enabled")
+        with _datastore.DataStore(name, cache_path=cache_dir) as store:
+            return json.dumps(store) if return_json else xmltodict.unparse(store)
+
     r = requests.get(uri, timeout=10, headers={"User-Agent": "rss-retriever/1.0"})
     r.raise_for_status()
     data = r.text

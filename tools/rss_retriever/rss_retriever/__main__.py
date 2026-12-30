@@ -14,6 +14,7 @@ import rss_retriever
 @click.option("--output-json", is_flag=True)
 @click.option("--cache-dir", type=click.Path(file_okay=False, path_type=pathlib.Path))
 @click.option("--out-dir", default=".", type=click.Path(file_okay=False, path_type=pathlib.Path))
+@click.option("--cache-only", is_flag=True, help="Skip pulling live data, use only the cache")
 def main(
     feeds: typing.Tuple[str, ...],
     output_json: bool,
@@ -21,6 +22,7 @@ def main(
     cache_dir: pathlib.Path,
     items_path: str,
     item_id_key: typing.Optional[str],
+    cache_only: bool,
 ):
     cache_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -32,6 +34,7 @@ def main(
             cache_dir=cache_dir,
             items_path=items_path,
             item_id_key=item_id_key,
+            cache_only=cache_only,
         )
 
         out_file_name = (
