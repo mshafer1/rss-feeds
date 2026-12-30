@@ -15,6 +15,7 @@ click = "^8.3.1"
 requests = "^2.32.5"
 xmltodict = "^1.0.2"
 markupsafe = "^3.0.3"
+yt-dlp = "^2026.12.12"
 
 [tool.black]
 line-length = 100
